@@ -2,6 +2,6 @@
 *.exe
 *.cpp
 *.py
-*.js
+*.java
 *.in
 in
