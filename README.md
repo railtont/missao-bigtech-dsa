@@ -14,7 +14,7 @@ Cada problema possui um arquivo `.md` com:
 - Análise de complexidade (Tempo e Espaço)
 - Implementações comentadas em **Python**, **Java** e **C++**
 
-## 2. Curso Missão BigTech (`curso-missao-bigtech/`)
+## 2. Curso Missão BigTech (`missao-bigtech/`)
 Códigos desenvolvidos nas aulas e resoluções de exercícios (LeetCode e Codeforces) do curso [**Missão BigTech**](https://missaobigtech.com.br/). Os arquivos seguem o mesmo padrão `.md` do YouTube
 
 ---
@@ -28,6 +28,6 @@ missao-bigtech-dsa/
 │   ├── 02-two-pointers/
 │   ├── 03-sliding-window/
 │   └── ...
-└── curso-missao-bigtech/               # Códigos de referência do curso
+└── missao-bigtech/                     # Códigos de referência do curso
     └── ...
 ```

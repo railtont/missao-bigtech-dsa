@@ -1,1 +1,7 @@
 .agent/
+*.exe
+*.cpp
+*.py
+*.js
+*.in
+in
