@@ -10,14 +10,16 @@
 
 | Abordagem | Tempo | Espaço | Característica |
 | :--- | :---: | :---: | :--- |
-| **1. Inserção Iterativa** `⭐ Solução ótima` | $O(H)$ | $O(1)$ auxiliar | Melhor uso de memória; percorre a BST até o ponto de inserção sem pilha de recursão |
+| **1. Inserção Iterativa** ⭐ | $O(H)$ | $O(1)$ auxiliar | Melhor uso de memória; percorre a BST até o ponto de inserção sem pilha de recursão |
 | **2. Inserção Recursiva** | $O(H)$ | $O(H)$ auxiliar | Código mais enxuto e idiomático; reconecta o novo nó no retorno das chamadas recursivas |
 
 *(Onde $H$ é a altura da árvore — $O(\log N)$ em uma BST balanceada e $O(N)$ no pior caso em uma árvore degenerada, com $N$ sendo o número de nós.)*
 
+*(Legenda: ⭐ Solução ótima)*
+
 ---
 
-## Solução 1: Inserção Iterativa `⭐ Solução ótima`
+## Solução 1: Inserção Iterativa ⭐
 
 Em uma Árvore Binária de Busca (BST), todo novo valor pode ser inserido diretamente como **folha**, mantendo a propriedade da árvore intacta. Como o enunciado garante que `val` **não existe** previamente na BST, sempre temos `val < cur_node.val` ou `val > cur_node.val`:
 

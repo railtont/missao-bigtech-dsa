@@ -10,13 +10,15 @@
 
 | Abordagem | Tempo | Espaço | Característica |
 | :--- | :---: | :---: | :--- |
-| **1. DFS com Intervalo de Limites** `⭐ Solução ótima` | $O(N)$ | $O(H)$ auxiliar | Valida cada nó contra o intervalo aberto `(rangeLow, rangeHigh)` herdado dos ancestrais, sem mutar a árvore |
+| **1. DFS com Intervalo de Limites** ⭐ | $O(N)$ | $O(H)$ auxiliar | Valida cada nó contra o intervalo aberto `(rangeLow, rangeHigh)` herdado dos ancestrais, sem mutar a árvore |
 
 *(Onde $N$ é o número total de nós e $H$ é a altura da árvore — $O(\log N)$ em árvore balanceada e $O(N)$ no pior caso em árvore degenerada.)*
 
+*(Legenda: ⭐ Solução ótima)*
+
 ---
 
-## Solução 1: DFS com Intervalo de Limites `⭐ Solução ótima`
+## Solução 1: DFS com Intervalo de Limites ⭐
 
 Um erro clássico neste problema é comparar cada nó apenas com seus filhos diretos (`left.val < root.val < right.val`). Em uma BST válida, **todos** os nós da subárvore esquerda devem ser estritamente menores que `root.val`, e **todos** os nós da subárvore direita devem ser estritamente maiores que `root.val` — por exemplo, em `[5, 4, 6, null, null, 3, 7]`, o nó `3` é menor que o pai `6`, mas viola a raiz `5` por estar na subárvore direita dela.
 

@@ -31,3 +31,14 @@ missao-bigtech-dsa/
 └── missao-bigtech/                     # Códigos de referência do curso
     └── ...
 ```
+
+---
+
+## Glossário de Tags
+
+Nas tabelas de visão geral e nos títulos das soluções, os seguintes emojis identificam o papel de cada abordagem:
+
+| Tag | Significado |
+| :---: | :--- |
+| 🎬 | Solução implementada na aula |
+| ⭐ | Solução ótima |

@@ -10,13 +10,15 @@
 
 | Abordagem | Tempo | Espaço | Característica |
 | :--- | :---: | :---: | :--- |
-| **1. DFS *In-Order* Recursiva** `⭐ Solução ótima` | $O(N)$ | $O(H)$ auxiliar | Implementação direta e enxuta; percorre `esquerda → nó atual → direita` sem mutar a árvore |
+| **1. DFS *In-Order* Recursiva** ⭐ | $O(N)$ | $O(H)$ auxiliar | Implementação direta e enxuta; percorre `esquerda → nó atual → direita` sem mutar a árvore |
 
 *(Onde $N$ é o número total de nós e $H$ é a altura da árvore — $O(\log N)$ em árvore balanceada e $O(N)$ no pior caso em árvore degenerada. O espaço auxiliar desconsidera a lista de saída `ans` de tamanho $N$.)*
 
+*(Legenda: ⭐ Solução ótima)*
+
 ---
 
-## Solução 1: DFS *In-Order* Recursiva `⭐ Solução ótima`
+## Solução 1: DFS *In-Order* Recursiva ⭐
 
 A travessia ***in-order*** (em ordem) visita toda subárvore seguindo estritamente a sequência **esquerda → nó atual → direita**. Para montar o vetor de resposta de forma limpa, delegamos a recursão ao método auxiliar `inOrderDFS(root, ans)`, compartilhando a mesma lista acumuladora `ans` entre as chamadas (por referência em C++ e via referência ao objeto mutável em Python e Java):
 

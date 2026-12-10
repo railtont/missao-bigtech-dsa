@@ -10,16 +10,18 @@
 
 | Abordagem | Tempo | Espaço | Característica |
 | :--- | :---: | :---: | :--- |
-| **1. Travessia *In-Order* com Contador e Parada Antecipada** `⭐ Solução ótima` | $O(H + k)$ | $O(H)$ auxiliar | Dispensa a lista auxiliar e interrompe a recursão assim que o $k$-ésimo menor elemento é encontrado |
+| **1. Travessia *In-Order* com Contador e Parada Antecipada** ⭐ | $O(H + k)$ | $O(H)$ auxiliar | Dispensa a lista auxiliar e interrompe a recursão assim que o $k$-ésimo menor elemento é encontrado |
 | **2. Travessia *In-Order* com Lista Auxiliar** | $O(N)$ | $O(N)$ auxiliar | Mais direta: coleta todos os valores em ordem crescente em `ans` e retorna `ans[k - 1]` |
 
 *(Onde $N$ é o número total de nós da BST, $H$ é a altura da árvore — $O(\log N)$ em uma árvore balanceada e $O(N)$ no pior caso em uma árvore degenerada — e $k$ é a posição buscada, 1-indexada.)*
+
+*(Legenda: ⭐ Solução ótima)*
 
 > **Follow-up:** Para o cenário em que a BST sofre inserções e remoções frequentes, veja **[Follow-up: BST Modificada com Frequência](#follow-up-bst-modificada-com-frequência)** — consultas e atualizações em $O(\log N)$ usando árvore autobalanceada e peso das subárvores.
 
 ---
 
-## Solução 1: Travessia *In-Order* com Contador e Parada Antecipada `⭐ Solução ótima`
+## Solução 1: Travessia *In-Order* com Contador e Parada Antecipada ⭐
 
 Em uma Árvore Binária de Busca (BST), a travessia ***in-order*** (`esquerda → nó atual → direita`) visita todos os nós em **ordem crescente** de valor. Portanto, não precisamos armazenar a sequência inteira em uma lista nem percorrer o restante da árvore após encontrar o $k$-ésimo elemento (com `k` **1-indexado**):
 
