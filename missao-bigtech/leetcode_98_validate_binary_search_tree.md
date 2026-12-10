@@ -11,6 +11,7 @@
 | Abordagem | Tempo | Espaço | Característica |
 | :--- | :---: | :---: | :--- |
 | **1. DFS com Intervalo de Limites** ⭐ | $O(N)$ | $O(H)$ auxiliar | Valida cada nó contra o intervalo aberto `(rangeLow, rangeHigh)` herdado dos ancestrais, sem mutar a árvore |
+| **2. DFS Iterativa com Intervalo de Limites** ⭐ | $O(N)$ | $O(H)$ auxiliar | Mesma validação por intervalo usando pilha explícita na *heap*; evita *stack overflow* em árvores muito profundas |
 
 *(Onde $N$ é o número total de nós e $H$ é a altura da árvore — $O(\log N)$ em árvore balanceada e $O(N)$ no pior caso em árvore degenerada.)*
 
@@ -149,6 +150,160 @@ public:
 
     bool isValidBST(TreeNode* root) {
         return isBST(root, nullptr, nullptr);
+    }
+};
+```
+
+</details>
+
+---
+
+## Solução 2: DFS Iterativa com Intervalo de Limites ⭐
+
+Aplica exatamente a mesma ideia de propagação do intervalo aberto `(rangeLow, rangeHigh)` da Solução 1, mas substitui a pilha implícita de recursão (*call stack*) por uma **pilha explícita** alocada na *heap*. Cada entrada da pilha armazena a tripla `(node, rangeLow, rangeHigh)`:
+
+1. Se `root` for nulo, retornamos `true`. Caso contrário, empilhamos `(root, null, null)`.
+2. Enquanto a pilha não estiver vazia, removemos o elemento do topo `(node, rangeLow, rangeHigh)`.
+3. Verificamos se `node.val` viola o intervalo aberto permitido (`rangeLow` definido com `node.val <= rangeLow`, ou `rangeHigh` definido com `node.val >= rangeHigh`). Se violar, retornamos `false` imediatamente.
+4. Empilhamos apenas os filhos não nulos com seus novos limites — primeiro o filho **direito** `(node.right, node.val, rangeHigh)` e depois o **esquerdo** `(node.left, rangeLow, node.val)`, preservando a mesma ordem esquerda → direita da DFS recursiva (LIFO).
+5. Se todos os nós passarem pela validação, retornamos `true`.
+
+Assim como na versão recursiva, os limites ausentes são representados por ausência de referência (`None` em Python, `Integer` `null` dentro de `NodeRange` em Java e `TreeNode*` `nullptr` em C++), evitando sentinelas frágeis nos extremos `INT_MIN` e `INT_MAX` e também evitando inserir `null` diretamente na `ArrayDeque` em Java.
+
+* **Tempo:** $O(N)$, pois cada um dos $N$ nós é empilhado e desempilhado no máximo uma vez, com trabalho $O(1)$ amortizado por nó.
+* **Espaço:** $O(H)$ auxiliar na pilha explícita alocada na *heap*, onde $H$ é a altura da árvore — $O(\log N)$ em árvore balanceada e $O(N)$ no pior caso em árvore degenerada (por exemplo, espinha à esquerda com filhos direitos pendentes; em uma cadeia puramente linear, a pilha mantém no máximo 1 entrada por vez). *(Como $N \le 10^4$, elimina o risco de `RecursionError` em Python e de estouro da call stack em Java/C++. Abordagem ótima sem alterar os ponteiros da árvore; a travessia de Morris atinge $O(1)$ auxiliar modificando ponteiros temporariamente.)*
+
+<details open>
+<summary><strong>Python</strong></summary>
+
+```python
+class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+        if root is None:
+            return True
+
+        stack = [(root, None, None)]
+
+        while stack:
+            node, range_low, range_high = stack.pop()
+
+            # Verifica se o nó atual viola o intervalo aberto (range_low, range_high)
+            if range_low is not None and node.val <= range_low:
+                return False
+            if range_high is not None and node.val >= range_high:
+                return False
+
+            # Empilha direita antes da esquerda para processar a esquerda primeiro (LIFO)
+            if node.right is not None:
+                stack.append((node.right, node.val, range_high))
+            if node.left is not None:
+                stack.append((node.left, range_low, node.val))
+
+        return True
+```
+
+</details>
+
+<details>
+<summary><strong>Java</strong></summary>
+
+```java
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+class Solution {
+    private static class NodeRange {
+        TreeNode node;
+        Integer rangeLow;
+        Integer rangeHigh;
+
+        NodeRange(TreeNode node, Integer rangeLow, Integer rangeHigh) {
+            this.node = node;
+            this.rangeLow = rangeLow;
+            this.rangeHigh = rangeHigh;
+        }
+    }
+
+    public boolean isValidBST(TreeNode root) {
+        if (root == null) {
+            return true;
+        }
+
+        Deque<NodeRange> stack = new ArrayDeque<>();
+        stack.push(new NodeRange(root, null, null));
+
+        while (!stack.isEmpty()) {
+            NodeRange current = stack.pop();
+            TreeNode node = current.node;
+            Integer rangeLow = current.rangeLow;
+            Integer rangeHigh = current.rangeHigh;
+
+            // Verifica se o nó atual viola o intervalo aberto (rangeLow, rangeHigh)
+            if (rangeLow != null && node.val <= rangeLow) {
+                return false;
+            }
+            if (rangeHigh != null && node.val >= rangeHigh) {
+                return false;
+            }
+
+            // Empilha direita antes da esquerda para processar a esquerda primeiro (LIFO)
+            if (node.right != null) {
+                stack.push(new NodeRange(node.right, node.val, rangeHigh));
+            }
+            if (node.left != null) {
+                stack.push(new NodeRange(node.left, rangeLow, node.val));
+            }
+        }
+
+        return true;
+    }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>C++</strong></summary>
+
+```cpp
+class Solution {
+    struct NodeRange {
+        TreeNode* node;
+        TreeNode* range_low;
+        TreeNode* range_high;
+    };
+
+public:
+    bool isValidBST(TreeNode* root) {
+        if (root == nullptr) {
+            return true;
+        }
+
+        stack<NodeRange> st;
+        st.push({root, nullptr, nullptr});
+
+        while (!st.empty()) {
+            auto [node, range_low, range_high] = st.top();
+            st.pop();
+
+            // Verifica se o nó atual viola o intervalo aberto (range_low->val, range_high->val), quando definidos
+            if (range_low != nullptr && node->val <= range_low->val) {
+                return false;
+            }
+            if (range_high != nullptr && node->val >= range_high->val) {
+                return false;
+            }
+
+            // Empilha direita antes da esquerda para processar a esquerda primeiro (LIFO)
+            if (node->right != nullptr) {
+                st.push({node->right, node, range_high});
+            }
+            if (node->left != nullptr) {
+                st.push({node->left, range_low, node});
+            }
+        }
+
+        return true;
     }
 };
 ```
